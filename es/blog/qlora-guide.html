@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía QLoRA: adaptación Low-Rank cuantizada sin perder precisión</title>
+    <meta name="description" content="Aprende a combinar cuantización de 4 bits y adapters LoRA: pipeline de datos, hiperparámetros y despliegue productivo listo para auditorías de calidad y AdSense.">
+    <meta name="keywords" content="QLoRA, LoRA, cuantización, PEFT, fine-tuning, adapters">
+    <link rel="canonical" href="https://lorakontext.world/es/blog/qlora-guide.html">
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <a href="/es/" class="logo">
+                <span>&#x1F916;</span> LoRA Kontext
+            </a>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="/es/">Inicio</a></li>
+                    <li><a href="about.html">Quiénes somos</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="services.html">Servicios</a></li>
+                    <li><a href="contact.html">Contacto</a></li>
+                    <li class="language-selector">
+                        <a href="/blog/qlora-guide.html">EN</a>
+                        <a href="/de/blog/qlora-guide.html">DE</a>
+                        <a href="/it/blog/qlora-guide.html">IT</a>
+                        <a href="/fr/blog/qlora-guide.html">FR</a>
+                        <a href="/es/blog/qlora-guide.html">ES</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <article class="content-page">
+            <h1>Guía QLoRA: adaptación Low-Rank cuantizada sin perder precisión</h1>
+            <p class="blog-meta">15 febrero 2025 · 10 minutos · Investigación aplicada</p>
+
+            <img src="https://images.unsplash.com/photo-1529101091764-c3526daf38fe?w=1200&h=600&fit=crop" alt="Equipo de IA supervisa paneles de entrenamiento" style="width: 100%; border-radius: 10px; margin: 2rem 0;">
+
+            <section>
+                <h2>Por qué QLoRA es la opción preferida</h2>
+                <p>QLoRA mantiene los pesos del modelo base en 4 bits y entrena adapters LoRA en 16 bits. Así puedes ajustar modelos de gran escala en hardware accesible, manteniendo la calidad y reduciendo costes de cómputo y energía.</p>
+            </section>
+
+            <section>
+                <h2>Requisitos básicos</h2>
+                <ul>
+                    <li>GPU única (RTX 4090/6000 Ada o A100 40 GB).</li>
+                    <li>Bibliotecas: <code>bitsandbytes</code>, <code>transformers</code>, <code>peft</code>, <code>accelerate</code>.</li>
+                    <li>Modelos base: Llama-3-8B, Mistral-7B u opciones con licencia flexible.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>DataOps recomendado</h2>
+                <ol>
+                    <li>Filtra PII y toxicidad en logs y documentos.</li>
+                    <li>Genera ejemplos sintéticos etiquetados para cubrir casos raros.</li>
+                    <li>Estratifica por intención, idioma y dificultad.</li>
+                    <li>Estandariza en formato de diálogo con roles explícitos.</li>
+                </ol>
+            </section>
+
+            <section id="hyperparameters">
+                <h2>Hiperparámetros clave</h2>
+                <ul>
+                    <li>Rank 64 para generación, 32 para clasificación.</li>
+                    <li>Alpha = 2 × rank, dropout 0.05.</li>
+                    <li>Adapters en bfloat16, pesos en nf4.</li>
+                    <li>Batch efectivo 64 (micro 4, acumulación 16).</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Código de ejemplo</h2>
+                <pre style="background:#0F172A; color:#E2E8F0; padding:1.5rem; border-radius:10px; overflow:auto; font-size:0.9rem;"># Consulta la versión inglesa para el script completo
+model = AutoModelForCausalLM.from_pretrained(..., load_in_4bit=True)
+lora_cfg = LoraConfig(r=64, lora_alpha=128, ...)
+trainer.train()</pre>
+            </section>
+
+            <section>
+                <h2>Video recomendado</h2>
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/cdLZ08qVXuw" title="Tutorial práctico QLoRA" frameborder="0" allowfullscreen></iframe>
+                </div>
+            </section>
+
+            <section id="evaluation">
+                <h2>Evaluación y cumplimiento</h2>
+                <ul>
+                    <li>Combina métricas automáticas y revisión humana.</li>
+                    <li>Registra ejemplos antes/después para auditorías.</li>
+                    <li>Agenda regresiones trimestrales para detectar deriva.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Checklist de despliegue</h2>
+                <ol>
+                    <li>Versiona cada adapter (dataset, commit, métricas, responsable).</li>
+                    <li>Carga bajo demanda con PEFT y monitoriza latencia.</li>
+                    <li>Haz rollout gradual y mantén un plan de rollback activo.</li>
+                </ol>
+                <p>Para AdSense, documenta métricas de calidad editorial (CTR, tiempo de permanencia) asociadas al nuevo adapter.</p>
+            </section>
+
+            <section>
+                <h2>Puntos clave</h2>
+                <ul>
+                    <li>QLoRA permite fine-tuning de modelos masivos en hardware accesible.</li>
+                    <li>La higiene de datos y la evaluación continua son los mayores diferenciadores.</li>
+                    <li>Documentar cada release acelera aprobaciones internas y revisiones de socios.</li>
+                </ul>
+                <p>¿Necesitas apoyo? Consulta nuestros <a href="/es/services.html">sprints de implementación</a> para conseguir adapters listos para producción en tres semanas.</p>
+            </section>
+        </article>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Sobre LoRA Kontext</h3>
+                <p>Recurso especializado en Low-Rank Adaptation con guías, benchmarks y experiencias prácticas.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Navegación</h3>
+                <ul>
+                    <li><a href="/es/">Inicio</a></li>
+                    <li><a href="about.html">Quiénes somos</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="services.html">Servicios</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Recursos</h3>
+                <ul>
+                    <li><a href="../blog.html#tutorials">Tutoriales</a></li>
+                    <li><a href="../blog.html#research">Análisis</a></li>
+                    <li><a href="../sitemap.xml">Mapa del sitio</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="privacy.html">Privacidad</a></li>
+                    <li><a href="terms.html">Términos</a></li>
+                    <li><a href="contact.html">Soporte</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 LoRA Kontext. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>

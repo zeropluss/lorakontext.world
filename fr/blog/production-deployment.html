@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mettre en production des adapters LoRA : bonnes pratiques</title>
+    <meta name="description" content="Checklist opérationnelle pour déployer des adapters LoRA en production : gouvernance, monitoring, maîtrise des coûts et preuves attendues lors des revues AdSense.">
+    <link rel="canonical" href="https://lorakontext.world/fr/blog/production-deployment.html">
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <a href="/fr/" class="logo"><span>&#x1F916;</span> LoRA Kontext</a>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="/fr/">Accueil</a></li>
+                    <li><a href="about.html">À propos</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li class="language-selector">
+                        <a href="/blog/production-deployment.html">EN</a>
+                        <a href="/de/blog/production-deployment.html">DE</a>
+                        <a href="/it/blog/production-deployment.html">IT</a>
+                        <a href="/fr/blog/production-deployment.html">FR</a>
+                        <a href="/es/blog/production-deployment.html">ES</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <article class="content-page">
+            <h1>Mettre en production des adapters LoRA : bonnes pratiques</h1>
+            <p class="blog-meta">10 janvier 2025 · MLOps · 10 min de lecture</p>
+
+            <img src="https://images.unsplash.com/photo-1527430253228-e93688616381?w=1200&h=600&fit=crop" alt="Centre de supervision analysant des dashboards IA" style="width: 100%; border-radius: 10px; margin: 2rem 0;">
+
+            <section>
+                <h2>Du laboratoire à la diffusion commerciale</h2>
+                <p>Les adapters LoRA rendent l'adaptation abordable, mais sans gouvernance ils fragilisent les plateformes éditoriales. Voici les points de contrôle qui ont fait leurs preuves auprès de groupes médias, banques en ligne et acteurs santé.</p>
+            </section>
+
+            <section>
+                <h2>Registry et traçabilité</h2>
+                <ul>
+                    <li><strong>Lignage :</strong> modèle de base, hash du dataset, commit Git, notes d'entraînement.</li>
+                    <li><strong>Performance :</strong> métriques automatiques, évaluations humaines et captures d'écran.</li>
+                    <li><strong>Risque :</strong> audits biais, fraîcheur des données, responsables et calendrier de revue.</li>
+                    <li><strong>Approbations :</strong> reviewer, statut, liens vers les retours AdSense.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Sécuriser le serving</h2>
+                <ol>
+                    <li>Charger les adapters à la demande pour préserver la mémoire GPU.</li>
+                    <li>Maintenir des pools préchauffés pour les locataires à fort trafic.</li>
+                    <li>Protéger les opérations d'attachement via des verrous asynchrones.</li>
+                    <li>Exporter identifiants d'adapter, modèle de base et métriques de latence.</li>
+                </ol>
+            </section>
+
+            <section>
+                <h2>Pipeline CI/CD recommandé</h2>
+                <ol>
+                    <li><strong>Validation :</strong> tests sur templates, chargement adapter, contrats API.</li>
+                    <li><strong>Évaluation offline :</strong> combinaison métriques automatiques et revue humaine.</li>
+                    <li><strong>Shadow deployment :</strong> 24 h de trafic miroir pour détecter toute dérive.</li>
+                    <li><strong>Promotion :</strong> rollout progressif, feature flag et suivi temps réel des KPI.</li>
+                </ol>
+            </section>
+
+            <section>
+                <h2>Maîtriser les coûts</h2>
+                <ul>
+                    <li>Configurer des règles de retention/archivage pour les adapters inactifs.</li>
+                    <li>Utiliser la sérialisation zip de PyTorch pour réduire la taille des artefacts.</li>
+                    <li>Piloter l'auto-scaling sur le volume de tokens traités.</li>
+                </ul>
+            </section>
+
+            <section id="monitoring">
+                <h2>Monitoring et alertes</h2>
+                <ul>
+                    <li><strong>Latençes :</strong> suivre P50/P95/P99 par adapter.</li>
+                    <li><strong>Risque contenu :</strong> contrôles toxicité/PII par batch de release.</li>
+                    <li><strong>Drift :</strong> comparer régulièrement les embeddings base vs adapter.</li>
+                    <li><strong>KPI business :</strong> rattacher chaque adapter à RPM, CTR ou satisfaction client.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Plan de réponse incident</h2>
+                <ol>
+                    <li>Documenter le rollback complet et les canaux d'escalade.</li>
+                    <li>Définir les personnes habilitées à pousser des hotfix.</li>
+                    <li>Prévenir marketing, juridique et équipes policy lors d'un incident.</li>
+                    <li>Archiver tableaux de bord et journaux pour la revue post-mortem.</li>
+                </ol>
+            </section>
+
+            <section>
+                <h2>Aller plus loin</h2>
+                <p>Nos <a href="/fr/services.html">offres enterprise</a> couvrent registry, monitoring et dossiers de preuves pour AdSense. Contactez-nous via le <a href="/fr/contact.html">formulaire</a>.</p>
+            </section>
+        </article>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>LoRA Kontext</h3>
+                <p>Guides originaux pour l'adaptation Low-Rank et l'opérationnalisation responsable.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Navigation</h3>
+                <ul>
+                    <li><a href="/fr/">Accueil</a></li>
+                    <li><a href="about.html">À propos</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Ressources</h3>
+                <ul>
+                    <li><a href="qlora-guide.html">Guide QLoRA</a></li>
+                    <li><a href="vision-transformers.html">Playbook Vision</a></li>
+                    <li><a href="production-deployment.html">Check-list déploiement</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Légal</h3>
+                <ul>
+                    <li><a href="privacy.html">Confidentialité</a></li>
+                    <li><a href="terms.html">Conditions</a></li>
+                    <li><a href="contact.html">Support</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 LoRA Kontext. Tous droits réservés.</p>
+        </div>
+    </footer>
+</body>
+</html>

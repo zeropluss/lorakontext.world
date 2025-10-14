@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoRA for Vision Transformers: Blueprint for High-Resolution Adaptation</title>
+    <meta name="description" content="Step-by-step blueprint for applying LoRA adapters to vision transformers. Learn how to fine-tune ViT and EVA models for domain-specific imagery while staying AdSense compliant.">
+    <meta name="keywords" content="LoRA vision transformers, ViT fine-tuning, EVA, parameter efficient vision, computer vision">
+    <link rel="canonical" href="https://lorakontext.world/blog/vision-transformers.html">
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <a href="/" class="logo">
+                <span>&#x1F916;</span> LoRA Kontext
+            </a>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/about.html">About</a></li>
+                    <li><a href="/blog.html">Blog</a></li>
+                    <li><a href="/services.html">Services</a></li>
+                    <li><a href="/contact.html">Contact</a></li>
+                    <li class="language-selector">
+                        <a href="/blog/vision-transformers.html" title="English">EN</a>
+                        <a href="/de/blog/vision-transformers.html" title="Deutsch">DE</a>
+                        <a href="/it/blog/vision-transformers.html" title="Italiano">IT</a>
+                        <a href="/fr/blog/vision-transformers.html" title="Français">FR</a>
+                        <a href="/es/blog/vision-transformers.html" title="Español">ES</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <article class="content-page">
+            <h1>LoRA for Vision Transformers: Blueprint for High-Resolution Adaptation</h1>
+            <p class="blog-meta">February 8, 2025 · 9 min read · Computer Vision</p>
+
+            <img src="https://images.unsplash.com/photo-1526243741027-444d633d7365?w=1200&h=600&fit=crop" alt="Vision transformer attention maps on satellite imagery" style="width: 100%; border-radius: 10px; margin: 2rem 0;">
+
+            <section>
+                <h2>The Challenge of Adapting Vision Transformers</h2>
+                <p>Vision transformers (ViT, BEiT, EVA, SAM) have overtaken CNNs in accuracy but remain notoriously expensive to fine-tune. Training even a 300M parameter ViT-L model on a proprietary dataset can demand multiple A100 GPUs. LoRA collapses the resource barrier by introducing low-rank adapters inside the attention and feed-forward blocks, making domain adaptation feasible for smaller teams.</p>
+                <p>In this blueprint we share how media, retail, and geospatial analytics teams are using LoRA to personalize visual models—without compromising on quality, privacy, or monetization guidelines.</p>
+            </section>
+
+            <section>
+                <h2>Where LoRA Fits in the Vision Stack</h2>
+                <ul>
+                    <li><strong>Attention projections:</strong> Insert adapters on Q, K, V, and the output projection. These layers capture the bulk of spatial reasoning.</li>
+                    <li><strong>MLP blocks:</strong> For highly textured datasets, add adapters to the ff1/ff2 linear layers to refine channel mixing.</li>
+                    <li><strong>Normalization layers:</strong> Keep LayerNorm frozen to preserve stability; only tune the scale and bias if you observe training collapse.</li>
+                </ul>
+                <p>Maintain a rank between 8 and 32 for most use cases. Higher ranks rarely improve accuracy but do increase inference latency.</p>
+            </section>
+
+            <section>
+                <h2>Dataset Preparation Checklist</h2>
+                <ol>
+                    <li><strong>Label fidelity:</strong> Run a manual audit on 5% of the dataset. Noise is the number one killer of LoRA efficiency.</li>
+                    <li><strong>Resolution policy:</strong> Resample all images to the native size of the base model (224 or 336). Resist the urge to mix resolutions—it hurts attention alignment.</li>
+                    <li><strong>Augmentations:</strong> Favor mild augmentations (color jitter, RandomResizedCrop, MixUp). Heavy CutMix or AutoAugment tends to destabilize low-rank adapters.</li>
+                    <li><strong>Metadata:</strong> Store licensing, capture date, and location metadata. This is crucial for AdSense compliance reviews and transparency reports.</li>
+                </ol>
+            </section>
+
+            <section>
+                <h2>Reference Training Script (PyTorch)</h2>
+                <pre style="background:#0F172A; color:#E2E8F0; padding:1.5rem; border-radius:10px; overflow:auto; font-size:0.9rem;">
+from timm import create_model
+from peft import LoraConfig, inject_adapter_in_model
+from torch.optim import AdamW
+from torch.utils.data import DataLoader
+
+model = create_model(
+    'vit_large_patch16_224',
+    pretrained=True,
+    num_classes=5
+)
+
+lora_cfg = LoraConfig(
+    r=16,
+    lora_alpha=32,
+    lora_dropout=0.1,
+    target_modules=['qkv', 'proj'],
+    fan_in_fan_out=False
+)
+
+model = inject_adapter_in_model(lora_cfg, model)
+
+for name, param in model.named_parameters():
+    if 'lora_' not in name:
+        param.requires_grad = False
+
+optimizer = AdamW(model.parameters(), lr=1e-4, weight_decay=0.01)
+</pre>
+                <p>Wrap the model in <code>torch.compile</code> when training on PyTorch 2.1+ to recover some of the speed lost by activating adapters. Keep gradient clipping at 1.0 to avoid exploding updates.</p>
+            </section>
+
+            <section>
+                <h2>Case Study: Retail Visual Search</h2>
+                <p>A fashion marketplace fine-tuned EVA-CLIP with LoRA to improve attribute recognition (fabric, cut, pattern). With only 12K labeled images and a single H100, the team achieved:</p>
+                <ul>
+                    <li>+9.2% top-1 accuracy on rare attributes like “pleated midi skirts”.</li>
+                    <li>30% reduction in moderation queue time thanks to better automatic tagging.</li>
+                    <li>Zero increase in inference latency by merging LoRA weights during export.</li>
+                </ul>
+                <p>The biggest lesson: invest in prompt engineering for the CLIP text encoder as well. LoRA works symbiotically when both image and text towers are adapted.</p>
+            </section>
+
+            <section>
+                <h2>Keeping AdSense Reviewers Happy</h2>
+                <p>Many visual publishers embed gallery widgets with ads. To avoid “low-value content” flags when updating models, we recommend:</p>
+                <ul>
+                    <li>Documenting the visual quality improvements (PSNR, SSIM) alongside editorial metrics.</li>
+                    <li>Providing before/after evidence that sensitive categories (medical, financial) remain compliant.</li>
+                    <li>Embedding descriptive captions and alt text generated by the updated model to strengthen page relevance.</li>
+                </ul>
+                <p>Store these artefacts in a shared drive so marketing and policy teams can reference them during quarterly AdSense reviews.</p>
+            </section>
+
+            <section>
+                <h2>Watch a Full Walkthrough</h2>
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/7pc8Zfv9_mY" title="LoRA for Vision Transformers Walkthrough" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <p>The workshop by Lightning AI covers adapter injection, gradient checkpointing, and deployment to Triton Inference Server.</p>
+            </section>
+
+            <section>
+                <h2>Deployment Checklist</h2>
+                <ol>
+                    <li><strong>Quantize post-training:</strong> Convert merged weights to INT8 with calibration images to keep latency under 20 ms.</li>
+                    <li><strong>Shadow traffic:</strong> Serve the LoRA-adapted model behind feature flags and compare click-through rates on visual widgets.</li>
+                    <li><strong>Monitoring:</strong> Track embedding drift by sampling cosine similarity between baseline and adapted representations.</li>
+                    <li><strong>Rollback plan:</strong> Maintain previous adapters and base weights for at least 30 days before purging.</li>
+                </ol>
+            </section>
+
+            <section>
+                <h2>Key Recommendations</h2>
+                <ul>
+                    <li>Start with rank 8 LoRA adapters on attention projections; extend to MLP layers only if accuracy stalls.</li>
+                    <li>Curate high-precision labels—misclassification cost is amplified when training on low-rank subspaces.</li>
+                    <li>Invest in cross-disciplinary review (design, editorial, policy) to showcase the real-world value of your visual improvements.</li>
+                </ul>
+                <p>If you need a ready-to-run pipeline, our <a href="/services.html">Implementation Sprints</a> deliver tuned adapters, evaluation dashboards, and AdSense-friendly documentation packets.</p>
+            </section>
+        </article>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About LoRA Kontext</h3>
+                <p>Your comprehensive resource for Low-Rank Adaptation techniques in AI and machine learning. We provide tutorials, research insights, and practical guides for efficient model fine-tuning.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Explore</h3>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/about.html">About Us</a></li>
+                    <li><a href="/blog.html">Blog</a></li>
+                    <li><a href="/services.html">Services</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="/blog.html#tutorials">Tutorial Library</a></li>
+                    <li><a href="/blog.html#research">Research Updates</a></li>
+                    <li><a href="/sitemap.xml">Sitemap</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="/privacy.html">Privacy Policy</a></li>
+                    <li><a href="/terms.html">Terms of Service</a></li>
+                    <li><a href="/contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 LoRA Kontext. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

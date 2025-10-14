@@ -26,6 +26,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://lorakontext.world/services.html</loc>
+    <lastmod>2025-10-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://lorakontext.world/privacy.html</loc>
     <lastmod>2025-10-14</lastmod>
     <changefreq>yearly</changefreq>
@@ -36,6 +42,24 @@
     <lastmod>2025-10-14</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://lorakontext.world/blog/qlora-guide.html</loc>
+    <lastmod>2025-10-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lorakontext.world/blog/vision-transformers.html</loc>
+    <lastmod>2025-10-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lorakontext.world/blog/production-deployment.html</loc>
+    <lastmod>2025-10-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
 
   <!-- German Pages -->
@@ -64,6 +88,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://lorakontext.world/de/services.html</loc>
+    <lastmod>2025-10-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://lorakontext.world/de/privacy.html</loc>
     <lastmod>2025-10-14</lastmod>
     <changefreq>yearly</changefreq>
@@ -74,6 +104,24 @@
     <lastmod>2025-10-14</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://lorakontext.world/de/blog/qlora-guide.html</loc>
+    <lastmod>2025-10-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lorakontext.world/de/blog/vision-transformers.html</loc>
+    <lastmod>2025-10-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lorakontext.world/de/blog/production-deployment.html</loc>
+    <lastmod>2025-10-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
 
   <!-- Italian Pages -->
@@ -102,6 +150,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://lorakontext.world/it/services.html</loc>
+    <lastmod>2025-10-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://lorakontext.world/it/privacy.html</loc>
     <lastmod>2025-10-14</lastmod>
     <changefreq>yearly</changefreq>
@@ -112,6 +166,24 @@
     <lastmod>2025-10-14</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://lorakontext.world/it/blog/qlora-guide.html</loc>
+    <lastmod>2025-10-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lorakontext.world/it/blog/vision-transformers.html</loc>
+    <lastmod>2025-10-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lorakontext.world/it/blog/production-deployment.html</loc>
+    <lastmod>2025-10-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
 
   <!-- French Pages -->
@@ -140,6 +212,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://lorakontext.world/fr/services.html</loc>
+    <lastmod>2025-10-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://lorakontext.world/fr/privacy.html</loc>
     <lastmod>2025-10-14</lastmod>
     <changefreq>yearly</changefreq>
@@ -150,6 +228,24 @@
     <lastmod>2025-10-14</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://lorakontext.world/fr/blog/qlora-guide.html</loc>
+    <lastmod>2025-10-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lorakontext.world/fr/blog/vision-transformers.html</loc>
+    <lastmod>2025-10-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lorakontext.world/fr/blog/production-deployment.html</loc>
+    <lastmod>2025-10-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
 
   <!-- Spanish Pages -->
@@ -178,6 +274,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://lorakontext.world/es/services.html</loc>
+    <lastmod>2025-10-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://lorakontext.world/es/privacy.html</loc>
     <lastmod>2025-10-14</lastmod>
     <changefreq>yearly</changefreq>
@@ -188,5 +290,23 @@
     <lastmod>2025-10-14</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://lorakontext.world/es/blog/qlora-guide.html</loc>
+    <lastmod>2025-10-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lorakontext.world/es/blog/vision-transformers.html</loc>
+    <lastmod>2025-10-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lorakontext.world/es/blog/production-deployment.html</loc>
+    <lastmod>2025-10-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
 </urlset>

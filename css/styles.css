@@ -1,12 +1,12 @@
 /* LoRA Kontext World - Modern CSS Styles */
 
 :root {
-  --primary-color: #4A90E2;
-  --secondary-color: #50C878;
-  --accent-color: #FF6B6B;
-  --dark-bg: #1A1A2E;
-  --light-bg: #F8F9FA;
-  --text-dark: #2C3E50;
+  --primary-color: #5B3BE7;
+  --secondary-color: #00B8A9;
+  --accent-color: #FF8A5C;
+  --dark-bg: #0F172A;
+  --light-bg: #F5F7FB;
+  --text-dark: #1E293B;
   --text-light: #FFFFFF;
   --border-color: #E0E0E0;
   --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
@@ -90,7 +90,7 @@ header {
 
 /* Hero Section */
 .hero {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #5B3BE7 0%, #00B8A9 100%);
   color: var(--text-light);
   padding: 5rem 2rem;
   text-align: center;
@@ -446,4 +446,36 @@ footer {
 
 .content-page li {
   margin-bottom: 0.5rem;
+}
+
+/* Testimonials */
+.testimonials {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.testimonial-card {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  border-left: 4px solid var(--accent-color);
+}
+
+.testimonial-card p {
+  color: #475569;
+  line-height: 1.8;
+}
+
+.testimonial-card strong {
+  display: block;
+  margin-top: 1rem;
+  color: var(--primary-color);
+}
+
+/* Utility */
+.content-page ul li strong {
+  color: var(--primary-color);
 }

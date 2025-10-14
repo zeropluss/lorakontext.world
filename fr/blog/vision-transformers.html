@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoRA pour Vision Transformer : guide d'adaptation haute résolution</title>
+    <meta name="description" content="Mode d'emploi pour injecter des adapters LoRA dans ViT, EVA et SAM : préparation des données, couches à cibler, suivi et preuves qualité pour les équipes éditoriales.">
+    <link rel="canonical" href="https://lorakontext.world/fr/blog/vision-transformers.html">
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <a href="/fr/" class="logo"><span>&#x1F916;</span> LoRA Kontext</a>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="/fr/">Accueil</a></li>
+                    <li><a href="about.html">À propos</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li class="language-selector">
+                        <a href="/blog/vision-transformers.html">EN</a>
+                        <a href="/de/blog/vision-transformers.html">DE</a>
+                        <a href="/it/blog/vision-transformers.html">IT</a>
+                        <a href="/fr/blog/vision-transformers.html">FR</a>
+                        <a href="/es/blog/vision-transformers.html">ES</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <article class="content-page">
+            <h1>LoRA pour Vision Transformer : guide d'adaptation haute résolution</h1>
+            <p class="blog-meta">8 février 2025 · Computer Vision · 8 min de lecture</p>
+
+            <img src="https://images.unsplash.com/photo-1526243741027-444d633d7365?w=1200&h=600&fit=crop" alt="Heatmap sur imagerie satellite" style="width: 100%; border-radius: 10px; margin: 2rem 0;">
+
+            <section>
+                <h2>Pourquoi LoRA change la donne pour la vision</h2>
+                <p>Les Vision Transformer ont pris l'avantage sur les CNN mais leur fine-tuning classique reste coûteux. Les adapters LoRA permettent de personnaliser ViT, EVA ou SAM sur du matériel modeste, tout en gardant la précision demandée par les équipes éditoriales et publicitaires.</p>
+            </section>
+
+            <section>
+                <h2>Couches à cibler</h2>
+                <ul>
+                    <li><strong>Attention:</strong> injecter LoRA dans Q, K, V et la projection de sortie.</li>
+                    <li><strong>MLP:</strong> ajouter des adapters lorsque les textures sont complexes (rank 8-16).</li>
+                    <li><strong>LayerNorm:</strong> conserver congelé pour préserver la stabilité.</li>
+                </ul>
+            </section>
+
+            <section id="dataset">
+                <h2>Checklist jeu de données</h2>
+                <ol>
+                    <li>Audit manuel d'au moins 5 % des étiquettes.</li>
+                    <li>Uniformiser la résolution sur la taille native du modèle (224/336 px).</li>
+                    <li>Utiliser des augmentations modérées (Color Jitter, MixUp).</li>
+                    <li>Consigner licence, date et provenance des images pour les revues AdSense.</li>
+                </ol>
+            </section>
+
+            <section>
+                <h2>Cas d'usage : marketplace mode</h2>
+                <p>Un distributeur de prêt-à-porter a adapté EVA-CLIP avec 12 000 images labellisées : +9,2 % de précision sur les attributs rares et -30 % de temps de modération, sans impact sur la latence grâce au merge des adapters.</p>
+            </section>
+
+            <section>
+                <h2>Voir le workshop complet</h2>
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/7pc8Zfv9_mY" title="Workshop LoRA Vision Transformer" frameborder="0" allowfullscreen></iframe>
+                </div>
+                <p>La session couvre l'injection d'adapters, le gradient checkpointing et le déploiement sur Triton.</p>
+            </section>
+
+            <section>
+                <h2>Checklist de déploiement</h2>
+                <ol>
+                    <li>Quantifier en INT8 après merge pour rester sous 20 ms.</li>
+                    <li>Comparer CTR et qualité visuelle via shadow traffic.</li>
+                    <li>Suivre la dérive des embeddings entre base et adapter.</li>
+                    <li>Documenter un rollback complet (poids base + adapter précédent).</li>
+                </ol>
+            </section>
+
+            <section>
+                <h2>Aller plus loin</h2>
+                <p>Nos <a href="/fr/services.html">sprints d'implémentation</a> fournissent notebooks reproductibles, tableaux de bord et dossiers qualité prêts pour AdSense. Pour collaborer, contactez-nous via le <a href="/fr/contact.html">formulaire</a>.</p>
+            </section>
+        </article>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>LoRA Kontext</h3>
+                <p>Guides originaux sur l'adaptation Low-Rank pour équipes produit, data et éditoriales.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Navigation</h3>
+                <ul>
+                    <li><a href="/fr/">Accueil</a></li>
+                    <li><a href="about.html">À propos</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Ressources</h3>
+                <ul>
+                    <li><a href="qlora-guide.html">Guide QLoRA</a></li>
+                    <li><a href="vision-transformers.html">Playbook Vision</a></li>
+                    <li><a href="production-deployment.html">Check-list déploiement</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Légal</h3>
+                <ul>
+                    <li><a href="privacy.html">Confidentialité</a></li>
+                    <li><a href="terms.html">Conditions</a></li>
+                    <li><a href="contact.html">Support</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 LoRA Kontext. Tous droits réservés.</p>
+        </div>
+    </footer>
+</body>
+</html>

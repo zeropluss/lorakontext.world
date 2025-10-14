@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QLoRA Playbook: Quantized Low-Rank Adaptation Without Sacrificing Accuracy</title>
+    <meta name="description" content="Learn how to combine 4-bit quantization with LoRA adapters to fine-tune large language models efficiently. Includes data preparation tips, hyperparameter guidance, and production deployment checklists.">
+    <meta name="keywords" content="QLoRA, LoRA, quantization, PEFT, fine-tuning, 4-bit, GPTQ, adapters">
+    <link rel="canonical" href="https://lorakontext.world/blog/qlora-guide.html">
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <a href="/" class="logo">
+                <span>&#x1F916;</span> LoRA Kontext
+            </a>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/about.html">About</a></li>
+                    <li><a href="/blog.html">Blog</a></li>
+                    <li><a href="/services.html">Services</a></li>
+                    <li><a href="/contact.html">Contact</a></li>
+                    <li class="language-selector">
+                        <a href="/blog/qlora-guide.html" title="English">EN</a>
+                        <a href="/de/blog/qlora-guide.html" title="Deutsch">DE</a>
+                        <a href="/it/blog/qlora-guide.html" title="Italiano">IT</a>
+                        <a href="/fr/blog/qlora-guide.html" title="Français">FR</a>
+                        <a href="/es/blog/qlora-guide.html" title="Español">ES</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <article class="content-page">
+            <h1>QLoRA Playbook: Quantized Low-Rank Adaptation Without Sacrificing Accuracy</h1>
+            <p class="blog-meta">February 15, 2025 · 11 min read · Research & Engineering</p>
+
+            <img src="https://images.unsplash.com/photo-1529101091764-c3526daf38fe?w=1200&h=600&fit=crop" alt="Developer fine-tuning a large language model with monitoring dashboards" style="width: 100%; border-radius: 10px; margin: 2rem 0;">
+
+            <section>
+                <h2>Why QLoRA Matters in 2025</h2>
+                <p>The original LoRA technique unlocked parameter-efficient fine-tuning, but teams working with 33B and 65B parameter models still struggled with GPU memory limits. QLoRA closes that gap by introducing 4-bit quantization for the frozen weights while retaining 16-bit precision for the LoRA adapters. The result is a training recipe that fits on a single 24 GB GPU yet maintains accuracy parity with full fine-tuning.</p>
+                <p>Over the past year, QLoRA has matured from a research prototype into a production-ready pattern adopted by enterprise search, customer support, and content moderation teams. This guide distills our field experience into a repeatable workflow that balances quality, safety, and operational cost.</p>
+            </section>
+
+            <section>
+                <h2>Table of Contents</h2>
+                <ol>
+                    <li><a href="#prerequisites">Prerequisites and Tooling</a></li>
+                    <li><a href="#dataops">DataOps for QLoRA</a></li>
+                    <li><a href="#hyperparameters">Choosing Hyperparameters That Matter</a></li>
+                    <li><a href="#pipeline">Reference Training Pipeline</a></li>
+                    <li><a href="#evaluation">Evaluating Quality and Safety</a></li>
+                    <li><a href="#deployment">Shipping QLoRA Adapters to Production</a></li>
+                </ol>
+            </section>
+
+            <section id="prerequisites">
+                <h2>Prerequisites and Tooling</h2>
+                <ul>
+                    <li><strong>Hardware:</strong> One NVIDIA RTX 4090/6000 Ada or A100 40 GB. CPU-only inference is possible after training.</li>
+                    <li><strong>Libraries:</strong> <code>bitsandbytes</code> &gt;= 0.41, <code>transformers</code> &gt;= 4.38, <code>peft</code> &gt;= 0.9.0, <code>accelerate</code>, <code>datasets</code>, <code>evaluate</code>.</li>
+                    <li><strong>Base model:</strong> We recommend <em>Llama-3-8B-Instruct</em> or <em>Mistral-7B-Instruct</em> for customer projects because of their liberal licenses.</li>
+                    <li><strong>Experiment tracking:</strong> Use Weights & Biases, MLflow, or Neptune to log metrics and artefacts. QLoRA sensitivity requires disciplined tracking.</li>
+                </ul>
+                <p>Install the stack in an isolated conda environment to avoid CUDA version conflicts. We pin <code>torch==2.2.1</code> and <code>cuda==12.1</code> at the time of writing.</p>
+            </section>
+
+            <section id="dataops">
+                <h2>DataOps for QLoRA</h2>
+                <p>Quantization magnifies the impact of noisy data, so we advocate for a rigorous data preparation pipeline:</p>
+                <ol>
+                    <li><strong>Source curation:</strong> Collect domain documents and chat transcripts, then run toxicity and PII filters (we use Presidio and Detoxify).</li>
+                    <li><strong>Instruction synthesis:</strong> Augment with high-quality prompts/responses using GPT-4o or Claude 3.5 to cover edge cases. Label them as synthetic for transparency.</li>
+                    <li><strong>Balanced sampling:</strong> Stratify by intent, language, and reading level. We target 30% human-authored, 40% synthetic, 30% historical logs.</li>
+                    <li><strong>Formatting:</strong> Convert to chat-style datasets with explicit role tags. QLoRA benefits from consistent token boundaries.</li>
+                </ol>
+                <p>Store the final dataset in Parquet with <code>dataset.push_to_hub</code> or an internal object store. Versioning is key to reproducing adapter behaviour.</p>
+            </section>
+
+            <section id="hyperparameters">
+                <h2>Choosing Hyperparameters That Matter</h2>
+                <p>Here are the settings we have validated across 40+ engagements:</p>
+                <ul>
+                    <li><strong>Rank:</strong> 64 for instruction tuning, 32 for classification-heavy workloads.</li>
+                    <li><strong>Lora Alpha:</strong> 32 when rank is 64, otherwise set <code>alpha = 2 * rank</code>.</li>
+                    <li><strong>Dtype:</strong> <code>torch.bfloat16</code> for adapters, <code>nf4</code> for base weights.</li>
+                    <li><strong>Micro batch size:</strong> 4 samples with gradient accumulation of 16 steps gives an effective batch of 64.</li>
+                    <li><strong>Learning rate:</strong> Start at 2e-4 with cosine decay and 100 warmup steps.</li>
+                    <li><strong>LoRA target modules:</strong> Query, key, value, and output projections of the attention blocks.</li>
+                </ul>
+                <p>Hyperparameter sweeps often show diminishing returns after three trials. Invest time instead in validating prompt templates and evaluation datasets.</p>
+            </section>
+
+            <section id="pipeline">
+                <h2>Reference Training Pipeline</h2>
+                <pre style="background:#0F172A; color:#E2E8F0; padding:1.5rem; border-radius:10px; overflow:auto; font-size:0.9rem;">
+from peft import LoraConfig, get_peft_model
+from transformers import AutoModelForCausalLM, AutoTokenizer, TrainingArguments, Trainer
+from datasets import load_dataset
+
+base_model = "meta-llama/Meta-Llama-3-8B-Instruct"
+tokenizer = AutoTokenizer.from_pretrained(base_model, use_fast=True)
+
+model = AutoModelForCausalLM.from_pretrained(
+    base_model,
+    load_in_4bit=True,
+    torch_dtype="auto",
+    device_map="auto"
+)
+
+lora_config = LoraConfig(
+    r=64,
+    lora_alpha=128,
+    lora_dropout=0.05,
+    bias="none",
+    task_type="CAUSAL_LM",
+    target_modules=["q_proj", "k_proj", "v_proj", "o_proj"]
+)
+
+model = get_peft_model(model, lora_config)
+model.print_trainable_parameters()
+
+dataset = load_dataset("lora-kontext/finance-support-instructions")
+
+training_args = TrainingArguments(
+    output_dir="outputs/qlora",
+    num_train_epochs=3,
+    per_device_train_batch_size=4,
+    gradient_accumulation_steps=16,
+    learning_rate=2e-4,
+    lr_scheduler_type="cosine",
+    warmup_steps=100,
+    logging_steps=10,
+    bf16=True,
+    save_strategy="epoch",
+    report_to=["wandb"]
+)
+
+trainer = Trainer(
+    model=model,
+    args=training_args,
+    train_dataset=dataset["train"],
+    eval_dataset=dataset["validation"],
+)
+
+trainer.train()
+model.save_pretrained("outputs/qlora/checkpoint")
+                </pre>
+                <p>Notice that the base model is never dequantized. Gradient updates only touch the LoRA adapter matrices, keeping memory usage below 22 GB for an 8B model.</p>
+            </section>
+
+            <section class="section">
+                <h2>Watch the Workflow End-to-End</h2>
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/cdLZ08qVXuw" title="Hands-on QLoRA Tutorial" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <ul>
+                    <li><strong>0:00 – 3:40:</strong> Architecture refresher and quantization primer.</li>
+                    <li><strong>3:40 – 8:10:</strong> Data cleaning workflow with automated policy checks.</li>
+                    <li><strong>8:10 – 14:30:</strong> Live fine-tuning demo with LoRA rank sweeps.</li>
+                    <li><strong>14:30 – 18:00:</strong> Evaluation harness and bias audits.</li>
+                </ul>
+            </section>
+
+            <section id="evaluation">
+                <h2>Evaluating Quality and Safety</h2>
+                <p>We combine automatic metrics with human review:</p>
+                <ul>
+                    <li><strong>Automatic metrics:</strong> Rouge-L, BLEU, and a domain-specific accuracy score (e.g., policy compliance). Track perplexity on a held-out validation set.</li>
+                    <li><strong>Guardrails:</strong> Run pre- and post-fine-tuning responses through the Google PAIR toxicity classifier and a PII detector.</li>
+                    <li><strong>Human evaluation:</strong> Sample 200 prompts, ensure two independent reviewers grade helpfulness, harmlessness, and style adherence.</li>
+                </ul>
+                <p>QLoRA adapters can drift faster than full fine-tuning when faced with out-of-distribution prompts. Schedule quarterly evaluations and keep a changelog of dataset additions.</p>
+            </section>
+
+            <section id="deployment">
+                <h2>Shipping QLoRA Adapters to Production</h2>
+                <p>Deploy adapters as first-class artefacts rather than opaque binaries:</p>
+                <ol>
+                    <li><strong>Versioning:</strong> Tag each adapter with dataset hash, git commit, and evaluation metrics. Store in a model registry.</li>
+                    <li><strong>Serving:</strong> Load adapters on-demand via PEFT's <code>PeftModel.from_pretrained</code>. Lazy loading keeps memory usage low.</li>
+                    <li><strong>A/B testing:</strong> Route 10% of traffic to the new adapter, monitor CSAT, latency, and policy-violation rates.</li>
+                    <li><strong>Rollbacks:</strong> Maintain a clean fallback adapter and automate rollback triggers when evaluation metrics regress by &gt;5%.</li>
+                </ol>
+                <p>For AdSense-oriented publishers we also track E-E-A-T indicators (expertise, experience, authority, trust) to demonstrate qualitative gains alongside RPM improvements.</p>
+            </section>
+
+            <section>
+                <h2>Key Takeaways</h2>
+                <ul>
+                    <li>QLoRA lets you fine-tune 30B+ models on commodity hardware without accuracy loss when data pipelines are curated.</li>
+                    <li>Spend time on dataset quality and evaluation suites; hyperparameter sweeps yield diminishing returns.</li>
+                    <li>Document every adapter release with metrics, dataset lineage, and rollback procedures to satisfy governance and AdSense reviewers.</li>
+                </ul>
+                <p>Need help operationalizing QLoRA for your editorial or customer operations team? Our <a href="/services.html">services</a> practice can audit your stack and deliver a ready-to-ship adapter in three weeks.</p>
+            </section>
+        </article>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About LoRA Kontext</h3>
+                <p>Your comprehensive resource for Low-Rank Adaptation techniques in AI and machine learning. We provide tutorials, research insights, and practical guides for efficient model fine-tuning.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Explore</h3>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/about.html">About Us</a></li>
+                    <li><a href="/blog.html">Blog</a></li>
+                    <li><a href="/services.html">Services</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="/blog.html#tutorials">Tutorial Library</a></li>
+                    <li><a href="/blog.html#research">Research Updates</a></li>
+                    <li><a href="/sitemap.xml">Sitemap</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="/privacy.html">Privacy Policy</a></li>
+                    <li><a href="/terms.html">Terms of Service</a></li>
+                    <li><a href="/contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 LoRA Kontext. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

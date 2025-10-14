@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buenas prácticas para desplegar adapters LoRA en producción</title>
+    <meta name="description" content="Lista de control para llevar adapters LoRA a producción: gobernanza, monitoreo, costes y documentación necesaria para revisiones de AdSense.">
+    <link rel="canonical" href="https://lorakontext.world/es/blog/production-deployment.html">
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <a href="/es/" class="logo"><span>&#x1F916;</span> LoRA Kontext</a>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="/es/">Inicio</a></li>
+                    <li><a href="about.html">Quiénes somos</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="services.html">Servicios</a></li>
+                    <li><a href="contact.html">Contacto</a></li>
+                    <li class="language-selector">
+                        <a href="/blog/production-deployment.html">EN</a>
+                        <a href="/de/blog/production-deployment.html">DE</a>
+                        <a href="/it/blog/production-deployment.html">IT</a>
+                        <a href="/fr/blog/production-deployment.html">FR</a>
+                        <a href="/es/blog/production-deployment.html">ES</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <article class="content-page">
+            <h1>Buenas prácticas para desplegar adapters LoRA en producción</h1>
+            <p class="blog-meta">10 enero 2025 · MLOps · 10 min de lectura</p>
+
+            <img src="https://images.unsplash.com/photo-1527430253228-e93688616381?w=1200&h=600&fit=crop" alt="Mesa de operaciones con paneles de IA" style="width: 100%; border-radius: 10px; margin: 2rem 0;">
+
+            <section>
+                <h2>Del laboratorio a la monetización</h2>
+                <p>Los adapters LoRA abaratan el fine-tuning, pero sin procesos sólidos generan regresiones y problemas de cumplimiento. Esta guía resume los controles que aplicamos con medios digitales, fintechs y proveedores de salud.</p>
+            </section>
+
+            <section>
+                <h2>Registrar cada adapter</h2>
+                <ul>
+                    <li><strong>Línea base:</strong> modelo original, hash del dataset, commit, notas de entrenamiento.</li>
+                    <li><strong>Métricas:</strong> resultados automáticos y evaluaciones humanas con evidencias.</li>
+                    <li><strong>Riesgo:</strong> auditorías de sesgo, caducidad de datos, responsables y calendario.</li>
+                    <li><strong>Aprobaciones:</strong> revisor, fecha, enlaces a feedback de AdSense.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Fortalecer el serving</h2>
+                <ol>
+                    <li>Cargar adapters bajo demanda para reducir la huella en GPU.</li>
+                    <li>Crear pools calientes para clientes con alto volumen.</li>
+                    <li>Proteger los attach con bloqueos asíncronos.</li>
+                    <li>Exponer identificadores de adapter, modelo base y latencias en Prometheus.</li>
+                </ol>
+            </section>
+
+            <section>
+                <h2>Pipeline CI/CD recomendado</h2>
+                <ol>
+                    <li><strong>Validación:</strong> pruebas unitarias sobre prompts, carga de adapter y contratos API.</li>
+                    <li><strong>Evaluación offline:</strong> métricas automáticas y revisión humana archivada.</li>
+                    <li><strong>Shadow deployment:</strong> espejo de tráfico durante 24 h.</li>
+                    <li><strong>Rollout:</strong> feature flag, despliegue gradual y seguimiento de KPI.</li>
+                </ol>
+            </section>
+
+            <section>
+                <h2>Control de costes</h2>
+                <ul>
+                    <li>Aplicar políticas de lifecycle para adapters inactivos.</li>
+                    <li>Guardar artefactos con la serialización zip de PyTorch.</li>
+                    <li>Escalar según tokens procesados y no por número de requests.</li>
+                </ul>
+            </section>
+
+            <section id="monitoring">
+                <h2>Monitoreo imprescindible</h2>
+                <ul>
+                    <li><strong>Latencias:</strong> vigilar P50/P95/P99 por adapter.</li>
+                    <li><strong>Riesgos:</strong> pasar cada release por detectores de toxicidad y PII.</li>
+                    <li><strong>Drift:</strong> comparar semanalmente embeddings base vs adaptados.</li>
+                    <li><strong>KPI:</strong> vincular el adapter a RPM, CTR o satisfacción del cliente.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Runbook de incidentes</h2>
+                <ol>
+                    <li>Documentar rollback y responsables de escalado.</li>
+                    <li>Definir quién aprueba hotfix y actualizaciones de datasets.</li>
+                    <li>Involucrar a marketing, legal y policy ante cualquier desviación.</li>
+                    <li>Guardar paneles y logs para la revisión post mortem.</li>
+                </ol>
+            </section>
+
+            <section>
+                <h2>Recursos adicionales</h2>
+                <p>Nuestros <a href="/es/services.html">servicios enterprise</a> incluyen registry, dashboards y documentación para auditorías de AdSense. Solicita una sesión mediante el <a href="/es/contact.html">formulario de contacto</a>.</p>
+            </section>
+        </article>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>LoRA Kontext</h3>
+                <p>Guías y playbooks originales sobre Low-Rank Adaptation para equipos de producto.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Navegación</h3>
+                <ul>
+                    <li><a href="/es/">Inicio</a></li>
+                    <li><a href="about.html">Quiénes somos</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="services.html">Servicios</a></li>
+                    <li><a href="contact.html">Contacto</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Recursos</h3>
+                <ul>
+                    <li><a href="qlora-guide.html">Guía QLoRA</a></li>
+                    <li><a href="vision-transformers.html">Playbook Vision</a></li>
+                    <li><a href="production-deployment.html">Checklist deployment</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="privacy.html">Privacidad</a></li>
+                    <li><a href="terms.html">Términos</a></li>
+                    <li><a href="contact.html">Soporte</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 LoRA Kontext. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>

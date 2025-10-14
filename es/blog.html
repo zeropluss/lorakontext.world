@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blog - LoRA Kontext | Investigación de IA y Tutoriales</title>
+    <title>Blog - LoRA Kontext | Playbooks de IA eficiente</title>
+    <meta name="description" content="Playbooks, guías y lecciones aprendidas para adaptar modelos con LoRA, QLoRA y otros métodos PEFT.">
+    <link rel="canonical" href="https://lorakontext.world/es/blog.html">
     <link rel="stylesheet" href="../css/styles.css">
 </head>
 <body>
@@ -12,86 +14,163 @@
             <a href="/es/" class="logo"><span>&#x1F916;</span> LoRA Kontext</a>
             <nav>
                 <ul class="nav-menu">
-                    <li><a href="/es/">Inicio</a></li><li><a href="about.html">Nosotros</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contacto</a></li>
-                    <li class="language-selector"><a href="/" title="English">EN</a><a href="/de/" title="Deutsch">DE</a><a href="/it/" title="Italiano">IT</a><a href="/fr/" title="Français">FR</a><a href="/es/" title="Español">ES</a></li>
+                    <li><a href="/es/">Inicio</a></li>
+                    <li><a href="about.html">Quiénes somos</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="services.html">Servicios</a></li>
+                    <li><a href="contact.html">Contacto</a></li>
+                    <li class="language-selector">
+                        <a href="/blog.html">EN</a>
+                        <a href="/de/blog.html">DE</a>
+                        <a href="/it/blog.html">IT</a>
+                        <a href="/fr/blog.html">FR</a>
+                        <a href="/es/blog.html">ES</a>
+                    </li>
                 </ul>
             </nav>
         </div>
     </header>
-    <section class="hero"><h1>Blog de LoRA Kontext</h1><p>Análisis profundos de IA eficiente, investigación y tutoriales prácticos</p></section>
+
+    <section class="hero" style="background: linear-gradient(135deg, #5B3BE7 0%, #00B8A9 100%);">
+        <h1>LoRA Kontext Latam</h1>
+        <p>Aprendizajes operativos para monetizar y escalar modelos adaptados con LoRA.</p>
+    </section>
+
     <main class="container">
-        <section class="section">
-            <h2 class="section-title">Artículo Destacado</h2>
-            <article class="blog-card" style="max-width: 100%; margin-bottom: 3rem;">
-                <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&h=500&fit=crop" alt="Arquitectura de red neuronal avanzada" class="blog-image" style="width: 100%; height: 400px; object-fit: cover;">
+        <section class="section" id="featured">
+            <h2 class="section-title">Destacado</h2>
+            <article class="blog-card" style="max-width: 100%;">
+                <img src="https://images.unsplash.com/photo-1529101091764-c3526daf38fe?w=1200&h=500&fit=crop" alt="Analistas revisan métricas de fine-tuning" class="blog-image" style="height: 380px; object-fit: cover;">
                 <div class="blog-content">
-                    <h3 style="font-size: 2rem;">La Guía Completa de LoRA: De la Teoría a la Producción</h3>
-                    <p class="blog-meta">12 de octubre de 2025 | Tutorial | 15 min</p>
-                    <p style="font-size: 1.1rem;">Low-Rank Adaptation ha revolucionado la forma en que realizamos el ajuste fino de grandes modelos de lenguaje. Esta guía completa te lleva a través de los fundamentos matemáticos, estrategias de implementación práctica y consideraciones de despliegue en el mundo real.</p>
-                    <a href="#" class="read-more" style="font-size: 1.1rem;">Leer Artículo Completo →</a>
+                    <h3>Guía QLoRA: adaptar modelos cuantizados sin perder precisión</h3>
+                    <p class="blog-meta">15 febrero 2025 · Investigación</p>
+                    <p>Recipe completo para combinar LoRA y cuantización a 4 bits, con controles de calidad y evidencias para AdSense.</p>
+                    <a href="blog/qlora-guide.html" class="read-more">Leer la guía →</a>
                 </div>
             </article>
         </section>
-        <section class="section">
-            <h2 class="section-title">Últimos Artículos</h2>
+
+        <section class="section" id="latest">
+            <h2 class="section-title">Últimos artículos</h2>
             <div class="blog-grid">
                 <article class="blog-card">
-                    <img src="https://images.unsplash.com/photo-1717501218636-a390f9ac5957?w=600&h=400&fit=crop" alt="Laboratorio de investigación de IA" class="blog-image">
+                    <img src="https://images.unsplash.com/photo-1527430253228-e93688616381?w=600&h=400&fit=crop" alt="Centro de control" class="blog-image">
                     <div class="blog-content">
-                        <h3>QLoRA: Ajuste Fino de Modelos 65B en Hardware de Consumo</h3>
-                        <p class="blog-meta">8 de octubre de 2025 | Investigación | 12 min</p>
-                        <p>Descubre cómo QLoRA (Quantized Low-Rank Adaptation) combina la cuantización de 4 bits con LoRA para permitir el ajuste fino de modelos de lenguaje masivos en una sola GPU.</p>
-                        <a href="#" class="read-more">Leer Artículo →</a>
+                        <h3>Buenas prácticas de despliegue</h3>
+                        <p class="blog-meta">10 enero 2025 · MLOps</p>
+                        <p>Gobernanza, monitoreo y costes para operar adapters LoRA sin sobresaltos.</p>
+                        <a href="blog/production-deployment.html" class="read-more">Ver checklist →</a>
                     </div>
                 </article>
+
                 <article class="blog-card">
-                    <img src="https://images.unsplash.com/photo-1655720828018-edd2daec9349?w=600&h=400&fit=crop" alt="Visión por computadora" class="blog-image">
+                    <img src="https://images.unsplash.com/photo-1526243741027-444d633d7365?w=600&h=400&fit=crop" alt="Heatmap sobre imagen satelital" class="blog-image">
                     <div class="blog-content">
-                        <h3>LoRA para Vision Transformers: Modelos de Imagen Eficientes</h3>
-                        <p class="blog-meta">3 de octubre de 2025 | Tutorial | 10 min</p>
-                        <p>Aprende a aplicar Low-Rank Adaptation a Vision Transformers (ViT) para tareas como clasificación de imágenes, detección de objetos y segmentación semántica.</p>
-                        <a href="#" class="read-more">Leer Artículo →</a>
+                        <h3>LoRA para Vision Transformer</h3>
+                        <p class="blog-meta">8 febrero 2025 · Computer Vision</p>
+                        <p>Capas objetivo, stewardship de datos y validaciones para ViT, EVA y SAM.</p>
+                        <a href="blog/vision-transformers.html" class="read-more">Abrir playbook →</a>
                     </div>
                 </article>
+
                 <article class="blog-card">
-                    <img src="https://images.unsplash.com/photo-1711896927906-f9ec71ee3a0b?w=600&h=400&fit=crop" alt="Infraestructura de IA" class="blog-image">
+                    <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=600&h=400&fit=crop" alt="Personas analizando dashboards" class="blog-image">
                     <div class="blog-content">
-                        <h3>Despliegue LoRA en Producción: Mejores Prácticas</h3>
-                        <p class="blog-meta">28 de septiembre de 2025 | Guía | 14 min</p>
-                        <p>El despliegue de modelos LoRA en producción requiere una cuidadosa consideración de la infraestructura y los patrones de servicio. Aprende de las empresas líderes.</p>
-                        <a href="#" class="read-more">Leer Artículo →</a>
-                    </div>
-                </article>
-                <article class="blog-card">
-                    <img src="https://images.unsplash.com/photo-1676277791608-ac5e00a0928d?w=600&h=400&fit=crop" alt="Visualización de ciencia de datos" class="blog-image">
-                    <div class="blog-content">
-                        <h3>Comprender el Rango de LoRA: Capacidad vs Eficiencia</h3>
-                        <p class="blog-meta">22 de septiembre de 2025 | Análisis | 8 min</p>
-                        <p>El parámetro de rango en LoRA es crucial para equilibrar la capacidad del modelo y la eficiencia computacional.</p>
-                        <a href="#" class="read-more">Leer Artículo →</a>
+                        <h3>Framework de evaluación</h3>
+                        <p class="blog-meta">5 febrero 2025 · Calidad</p>
+                        <p>Cómo combinar métricas, revisión humana y señales E-E-A-T para cada rollout.</p>
+                        <a href="blog/qlora-guide.html#evaluation" class="read-more">Consultar framework →</a>
                     </div>
                 </article>
             </div>
         </section>
-        <section class="section">
-            <div class="content-page" style="text-align: center; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 3rem;">
-                <h2 style="color: white;">No Te Pierdas Ninguna Actualización</h2>
-                <p style="font-size: 1.2rem; margin-bottom: 2rem;">Suscríbete a nuestro boletín para obtener información semanal sobre LoRA y investigación de IA</p>
-                <form style="max-width: 500px; margin: 0 auto; display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
-                    <input type="email" placeholder="Ingresa tu correo electrónico" required style="flex: 1; min-width: 250px; padding: 1rem; border: none; border-radius: 5px;">
-                    <button type="submit" class="cta-button" style="padding: 1rem 2rem;">Suscribirse</button>
+
+        <section class="section" id="resources">
+            <h2 class="section-title">Centros de recursos</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>Recetas de fine-tuning</h3>
+                    <p>Notebooks reproducibles y parámetros validados para LoRA/QLoRA.</p>
+                    <a href="blog/qlora-guide.html" class="read-more">Acceder →</a>
+                </div>
+                <div class="feature-card">
+                    <h3>Toolkit Vision</h3>
+                    <p>Pautas de augmentación, métricas e informes para proyectos visuales.</p>
+                    <a href="blog/vision-transformers.html" class="read-more">Abrir toolkit →</a>
+                </div>
+                <div class="feature-card">
+                    <h3>Playbooks operativos</h3>
+                    <p>Runbooks, dashboards y procesos de rollback listos para plataformas monetizadas.</p>
+                    <a href="blog/production-deployment.html" class="read-more">Leer playbooks →</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="newsletter">
+            <div class="content-page" style="text-align: center; background: linear-gradient(135deg, #5B3BE7 0%, #00B8A9 100%); color: white; padding: 3rem; border-radius: 12px;">
+                <h2 style="color: white; margin-bottom: 1rem;">Boletín mensual</h2>
+                <p style="font-size: 1.05rem; margin-bottom: 2rem;">Un resumen al mes con nuevos adapters, métricas y aprendizajes de cumplimiento.</p>
+                <form action="https://formsubmit.co/info@lorakontext.world" method="POST" style="max-width: 520px; margin: 0 auto; display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
+                    <input type="hidden" name="_subject" value="Newsletter LoRA Kontext (ES)">
+                    <input type="hidden" name="source" value="blog-es-newsletter">
+                    <input type="email" name="email" placeholder="nombre@empresa.com" required style="flex: 1; min-width: 240px; padding: 1rem; border: none; border-radius: 6px; font-size: 1rem;">
+                    <button type="submit" class="cta-button" style="padding: 1rem 2rem;">Suscribirme</button>
                 </form>
-                <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.9;">Únete a más de 10,000 profesionales de IA.</p>
+                <p style="margin-top: 1rem; font-size: 0.85rem; opacity: 0.9;">Enviamos un único correo al mes. Baja inmediata disponible.</p>
+            </div>
+        </section>
+
+        <section class="section" id="topics">
+            <h2 class="section-title">Tópicos populares</h2>
+            <div class="content-page" style="text-align: center;">
+                <div style="display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: center;">
+                    <a class="read-more" href="blog/qlora-guide.html#hyperparameters">Hyperparámetros</a>
+                    <a class="read-more" href="blog/production-deployment.html#monitoring">Monitoreo</a>
+                    <a class="read-more" href="blog/vision-transformers.html#dataset">Cuidado de datos</a>
+                    <a class="read-more" href="services.html#adsense-optimization">Optimización AdSense</a>
+                    <a class="read-more" href="services.html#enterprise">Programas enterprise</a>
+                    <a class="read-more" href="contact.html">Colaboraciones</a>
+                </div>
             </div>
         </section>
     </main>
+
     <footer>
         <div class="footer-content">
-            <div class="footer-section"><h3>LoRA Kontext</h3><p>Recurso para Low-Rank Adaptation en IA.</p></div>
-            <div class="footer-section"><h3>Enlaces</h3><ul><li><a href="/es/">Inicio</a></li><li><a href="about.html">Nosotros</a></li><li><a href="blog.html">Blog</a></li></ul></div>
-            <div class="footer-section"><h3>Legal</h3><ul><li><a href="privacy.html">Privacidad</a></li><li><a href="terms.html">Términos</a></li></ul></div>
+            <div class="footer-section">
+                <h3>LoRA Kontext</h3>
+                <p>Guías, benchmarks y experiencias reales sobre Low-Rank Adaptation.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Navegación</h3>
+                <ul>
+                    <li><a href="/es/">Inicio</a></li>
+                    <li><a href="about.html">Quiénes somos</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="services.html">Servicios</a></li>
+                    <li><a href="contact.html">Contacto</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Recursos</h3>
+                <ul>
+                    <li><a href="blog/qlora-guide.html">Guía QLoRA</a></li>
+                    <li><a href="blog/vision-transformers.html">Playbook Vision</a></li>
+                    <li><a href="blog/production-deployment.html">Checklist deployment</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="privacy.html">Privacidad</a></li>
+                    <li><a href="terms.html">Términos</a></li>
+                    <li><a href="contact.html">Soporte</a></li>
+                </ul>
+            </div>
         </div>
-        <div class="footer-bottom"><p>&copy; 2025 LoRA Kontext. Todos los derechos reservados.</p></div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 LoRA Kontext. Todos los derechos reservados.</p>
+        </div>
     </footer>
 </body>
 </html>

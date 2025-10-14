@@ -23,6 +23,7 @@
                     <li><a href="/">Home</a></li>
                     <li><a href="about.html">About</a></li>
                     <li><a href="blog.html">Blog</a></li>
+                    <li><a href="services.html">Services</a></li>
                     <li><a href="contact.html">Contact</a></li>
                     <li class="language-selector">
                         <a href="/" title="English">EN</a>
@@ -62,8 +63,11 @@
             </div>
 
             <!-- Contact Form -->
-            <form class="contact-form" action="https://formspree.io/f/yourformid" method="POST">
+            <form class="contact-form" action="https://formsubmit.co/info@lorakontext.world" method="POST">
                 <h3 style="text-align: center; margin-bottom: 1.5rem; color: var(--primary-color);">Send Us a Message</h3>
+
+                <input type="hidden" name="_next" value="https://lorakontext.world/contact.html?submitted=true">
+                <input type="hidden" name="_captcha" value="false">
 
                 <div class="form-group">
                     <label for="name">Full Name *</label>
@@ -104,38 +108,24 @@
                     </div>
 
                     <div class="feature-card">
-                        <h3>GitHub</h3>
-                        <p>Explore our open-source projects and contribute:</p>
-                        <p><strong>github.com/lorakontext</strong></p>
-                        <p>Report issues, suggest features, or submit pull requests.</p>
+                        <h3>GitHub Repository</h3>
+                        <p>Track issues, review our roadmap, and contribute improvements via the official repository.</p>
+                        <p><strong><a href="https://github.com/CharlieLZ/lorakontext.world" target="_blank" rel="noopener">github.com/CharlieLZ/lorakontext.world</a></strong></p>
+                        <p>Every pull request receives a documented review focused on quality and compliance.</p>
                     </div>
 
                     <div class="feature-card">
-                        <h3>LinkedIn</h3>
-                        <p>Connect with us professionally:</p>
-                        <p><strong>linkedin.com/company/lorakontext</strong></p>
-                        <p>Stay updated on our latest research and opportunities.</p>
+                        <h3>Research Newsletter</h3>
+                        <p>Subscribe for monthly briefs covering LoRA benchmarks, case studies, and product updates.</p>
+                        <p><strong><a href="blog.html#newsletter">Join the LoRA Kontext briefing</a></strong></p>
+                        <p>Delivered on the first Monday of each month with original datasets and worksheets.</p>
                     </div>
 
                     <div class="feature-card">
-                        <h3>Twitter/X</h3>
-                        <p>Follow us for AI insights and updates:</p>
-                        <p><strong>@lorakontext</strong></p>
-                        <p>Join the conversation about parameter-efficient AI.</p>
-                    </div>
-
-                    <div class="feature-card">
-                        <h3>Discord Community</h3>
-                        <p>Join our active community:</p>
-                        <p><strong>discord.gg/lorakontext</strong></p>
-                        <p>Chat with fellow AI practitioners and get real-time help.</p>
-                    </div>
-
-                    <div class="feature-card">
-                        <h3>YouTube</h3>
-                        <p>Watch our video tutorials:</p>
-                        <p><strong>youtube.com/@lorakontext</strong></p>
-                        <p>Subscribe for in-depth technical tutorials and interviews.</p>
+                        <h3>Knowledge Base</h3>
+                        <p>Browse implementation guides, evaluation templates, and policy checklists maintained by our team.</p>
+                        <p><strong><a href="blog.html#tutorials">Access the tutorial library</a></strong></p>
+                        <p>Articles include downloadable notebooks and reproducible experiments.</p>
                     </div>
                 </div>
 
@@ -156,7 +146,7 @@
                 <h2 style="margin-top: 3rem;">Frequently Asked Questions</h2>
 
                 <h3>How quickly do you respond to inquiries?</h3>
-                <p>We aim to respond to all inquiries within 24-48 hours during business days (Monday-Friday). For urgent technical issues, we recommend joining our Discord community where community members and moderators can provide faster assistance.</p>
+                <p>We aim to respond to all inquiries within 24-48 hours during business days (Monday-Friday). Mark your email as urgent if a production launch is at risk and we will re-prioritise it.</p>
 
                 <h3>Do you offer paid consulting services?</h3>
                 <p>Yes, we offer consulting services for organizations looking to implement LoRA and other parameter-efficient techniques at scale. Please contact our enterprise team for more information about our service packages.</p>
@@ -170,11 +160,11 @@
                 <h3>Do you offer student discounts or academic programs?</h3>
                 <p>Our core educational content is freely available to everyone. For students and educators interested in advanced resources or partnership opportunities, please contact us to discuss available programs.</p>
 
-                <div style="text-align: center; margin-top: 3rem; padding: 2rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 10px; color: white;">
-                    <h3 style="color: white; margin-bottom: 1rem;">Join Our Community</h3>
-                    <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">Connect with thousands of AI practitioners learning and building with LoRA</p>
-                    <a href="https://discord.gg/lorakontext" class="cta-button" style="display: inline-block; margin-right: 1rem;">Join Discord</a>
-                    <a href="blog.html" class="cta-button" style="display: inline-block;">Explore Resources</a>
+                <div style="text-align: center; margin-top: 3rem; padding: 2rem; background: linear-gradient(135deg, #5B3BE7 0%, #00B8A9 100%); border-radius: 10px; color: white;">
+                    <h3 style="color: white; margin-bottom: 1rem;">Stay in the LoRA Kontext Loop</h3>
+                    <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">Receive curated playbooks, release notes, and field-tested workflows directly in your inbox.</p>
+                    <a href="blog.html#newsletter" class="cta-button" style="display: inline-block; margin-right: 1rem;">Subscribe to Updates</a>
+                    <a href="services.html" class="cta-button" style="display: inline-block;">Plan a Working Session</a>
                 </div>
             </div>
         </section>
@@ -194,6 +184,7 @@
                     <li><a href="/">Home</a></li>
                     <li><a href="about.html">About Us</a></li>
                     <li><a href="blog.html">Blog</a></li>
+                    <li><a href="services.html">Services</a></li>
                     <li><a href="contact.html">Contact</a></li>
                 </ul>
             </div>

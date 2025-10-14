@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoRA für Vision Transformer: Leitfaden für hochauflösende Adaptionen</title>
+    <meta name="description" content="Praxisleitfaden, wie LoRA-Adapter in Vision-Transformern eingesetzt werden, um domänenspezifische Bildaufgaben effizient zu lösen und gleichzeitig AdSense-Anforderungen zu erfüllen.">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="canonical" href="https://lorakontext.world/de/blog/vision-transformers.html">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <a href="/de/" class="logo">
+                <span>&#x1F916;</span> LoRA Kontext
+            </a>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="/de/">Startseite</a></li>
+                    <li><a href="about.html">Über uns</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="services.html">Leistungen</a></li>
+                    <li><a href="contact.html">Kontakt</a></li>
+                    <li class="language-selector">
+                        <a href="/blog/vision-transformers.html">EN</a>
+                        <a href="/de/blog/vision-transformers.html">DE</a>
+                        <a href="/it/blog/vision-transformers.html">IT</a>
+                        <a href="/fr/blog/vision-transformers.html">FR</a>
+                        <a href="/es/blog/vision-transformers.html">ES</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <article class="content-page">
+            <h1>LoRA für Vision Transformer: Leitfaden für hochauflösende Adaptionen</h1>
+            <p class="blog-meta">8. Februar 2025 · 7 Minuten Lesezeit · Computer Vision</p>
+
+            <img src="https://images.unsplash.com/photo-1526243741027-444d633d7365?w=1200&h=600&fit=crop" alt="Visualisierung von Attention-Maps" style="width: 100%; border-radius: 10px; margin: 2rem 0;">
+
+            <section>
+                <h2>Warum LoRA im Vision-Bereich relevant ist</h2>
+                <p>Modelle wie ViT, BEiT oder EVA liefern exzellente Ergebnisse, erfordern aber eigentlich mehrere Hochleistungs-GPUs. LoRA senkt den Trainingsbedarf auf wenige Gigabyte VRAM, indem nur low-rank Matrizen in den Attention-Projektionen optimiert werden. So können Redaktionen, E-Commerce-Plattformen oder Geodaten-Anbieter maßgeschneiderte visuelle Modelle betreiben.</p>
+            </section>
+
+            <section>
+                <h2>Welche Schichten angepasst werden</h2>
+                <ul>
+                    <li><strong>Attention:</strong> Adapter in Q, K, V und Projektionslayern platzieren.</li>
+                    <li><strong>MLP:</strong> Nur bei komplexen Texturen nötig (Rank 8–16 genügt).</li>
+                    <li><strong>LayerNorm:</strong> Gefroren lassen, um Stabilität zu sichern.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Daten-Checklist</h2>
+                <ol>
+                    <li>Labels prüfen – 5% Stichprobe manuell kontrollieren.</li>
+                    <li>Alle Bilder auf native Größe (224/336) skalieren.</li>
+                    <li>Moderate Augmentierungen (Color Jitter, MixUp) bevorzugen.</li>
+                    <li>Metadaten und Lizenzinformation speichern – wichtig für AdSense-Nachweise.</li>
+                </ol>
+            </section>
+
+            <section>
+                <h2>Case Study: Modeplattform</h2>
+                <p>Ein Marktplatz adaptierte EVA-CLIP mit LoRA und steigerte die Erkennung seltener Attribute um 9%, während die Moderationszeit um 30% sank. Entscheidend war die parallele Anpassung des Text-Encoders, damit Bild- und Textrepräsentationen konsistent bleiben.</p>
+            </section>
+
+            <section>
+                <h2>Videoempfehlung</h2>
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/7pc8Zfv9_mY" title="LoRA für Vision Transformer" frameborder="0" allowfullscreen></iframe>
+                </div>
+            </section>
+
+            <section>
+                <h2>Deployment & Monitoring</h2>
+                <ul>
+                    <li>Adapter nach dem Training mit INT8 quantisieren.</li>
+                    <li>Shadow-Traffic nutzen, um CTR und Bildqualität zu vergleichen.</li>
+                    <li>Embedding-Drift per Kosinus-Similarität überwachen.</li>
+                    <li>Rollback-Prozess dokumentieren (Basisgewichte + letzter Adapter).</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Kurz zusammengefasst</h2>
+                <ul>
+                    <li>LoRA macht Visionsmodelle für kleine Teams trainierbar.</li>
+                    <li>Saubere Labels und moderate Augmentierungen liefern die größten Gewinne.</li>
+                    <li>Für AdSense-Berichte immer Beispiele und Qualitätsmetriken archivieren.</li>
+                </ul>
+                <p>Wir begleiten Sie gern mit einem <a href="/de/services.html">Implementation Sprint</a>, inklusive Evaluations-Dashboard und Dokumentationspaket.</p>
+            </section>
+        </article>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Über LoRA Kontext</h3>
+                <p>Ihre Ressource rund um Low-Rank-Adaption mit praxisnahen Templates.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Navigation</h3>
+                <ul>
+                    <li><a href="/de/">Startseite</a></li>
+                    <li><a href="about.html">Über uns</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="services.html">Leistungen</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Ressourcen</h3>
+                <ul>
+                    <li><a href="../blog.html#tutorials">Tutorials</a></li>
+                    <li><a href="../blog.html#research">Research</a></li>
+                    <li><a href="../sitemap.xml">Sitemap</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Rechtliches</h3>
+                <ul>
+                    <li><a href="privacy.html">Datenschutz</a></li>
+                    <li><a href="terms.html">Nutzungsbedingungen</a></li>
+                    <li><a href="contact.html">Kontakt</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 LoRA Kontext. Alle Rechte vorbehalten.</p>
+        </div>
+    </footer>
+</body>
+</html>
